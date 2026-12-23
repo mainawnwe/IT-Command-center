@@ -1,0 +1,3 @@
+IT Asset Register
+LT-YGN-001 - Dell Latitude 5440
+SRV-YGN-001 - HPE ProLiant DL360

@@ -1,0 +1,7 @@
+django>=5,<6
+djangorestframework>=3.15
+openpyxl
+python-docx
+
+pyotp
+qrcode

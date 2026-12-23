@@ -1,0 +1,3 @@
+IT asset stock-out authorization form
+Asset: LT-YGN-001
+Status: Approved

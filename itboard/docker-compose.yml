@@ -1,0 +1,23 @@
+x-app: &app
+  build: {context: ., dockerfile: deploy/Dockerfile, target: app}
+  environment: {DEBUG: "0", SECRET_KEY: "${SECRET_KEY}", DB_HOST: db, DB_PASSWORD: "${DB_PASSWORD}", ALLOWED_HOSTS: "${HOST}", APP_URL: "https://${HOST}", MFA_REQUIRED: "${MFA_REQUIRED:-0}"}
+  volumes: ["files:/app/private_files"]
+  depends_on: {db: {condition: service_healthy}}
+  restart: unless-stopped
+services:
+  db:
+    image: postgres:17-alpine
+    environment: {POSTGRES_DB: itboard, POSTGRES_USER: itboard, POSTGRES_PASSWORD: "${DB_PASSWORD}"}
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "itboard"], interval: 5s}
+    restart: unless-stopped
+  app:
+    <<: *app
+    command: sh -c "python manage.py migrate && python manage.py createcachetable && python manage.py roles && gunicorn config.wsgi -b 0.0.0.0:8000"
+  proxy:
+    build: {context: ., dockerfile: deploy/Dockerfile, target: proxy}
+    ports: ["80:80", "443:443"]
+    volumes: ["./deploy/certs:/certs:ro"]
+    depends_on: [app]
+    restart: unless-stopped
+volumes: {pg: {}, files: {}}

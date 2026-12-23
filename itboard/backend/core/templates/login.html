@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#071427;color:#fff;font-family:system-ui}form{display:grid;gap:12px;width:300px;padding:28px;border-radius:24px;background:#ffffff1a;border:1px solid #ffffff40}input,button{padding:10px;border-radius:12px;border:0}</style>
+<form method="post">{% csrf_token %}<h2>IT Command Center</h2>{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<input name="username" placeholder="Username" required autofocus><input name="password" type="password" placeholder="Password" required>
+<input name="code" placeholder="6-digit code (if MFA is on)" inputmode="numeric" autocomplete="one-time-code"><button>Sign in</button></form>
